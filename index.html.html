@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070b18">
+<title>MY WORLD · 2027 LIFE QUEST</title>
+<style>
+:root{--bg:#070b18;--panel:#0d1629;--panel2:#111f37;--line:#1b4260;--cyan:#38e8ff;--pink:#ff4fd8;--violet:#9d7bff;--green:#54f0b2;--gold:#ffd66b;--txt:#e9f7ff;--muted:#8ba7bb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#132c4c 0,transparent 40%),radial-gradient(ellipse at 90% 12%,#35134255 0,transparent 35%),var(--bg);color:var(--txt);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
+button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:20px 16px 55px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;gap:12px}.logo{font-size:12px;letter-spacing:.24em;color:var(--cyan);font-weight:900}.chip{border:1px solid #28617a;border-radius:30px;color:var(--cyan);padding:5px 10px;font-size:11px}
+.hero{border:1px solid #1e7892;border-radius:22px;padding:24px;background:linear-gradient(120deg,#0b2035ed,#17132bed),repeating-linear-gradient(90deg,transparent 0 40px,#ffffff05 41px 42px);box-shadow:0 0 35px #00d9ff14,inset 0 0 35px #00d9ff08;position:relative;overflow:hidden}.hero:after{content:"◈";position:absolute;right:5%;top:-38px;font-size:190px;color:#38e8ff0b}.kicker{font-size:10px;letter-spacing:.25em;color:var(--pink);font-weight:900}.hero h1{font-size:clamp(34px,7vw,64px);letter-spacing:.08em;line-height:1;margin:10px 0;text-shadow:0 0 22px #38e8ff66}.hero p{color:#b5d1e3;max-width:620px;font-size:13px}.hero-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:20px}.stat{padding:11px;background:#06101e99;border:1px solid #1c536c;border-radius:12px}.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:.1em}.stat strong{font-size:21px;color:var(--cyan)}.bar{height:7px;background:#1a3044;border-radius:9px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));width:0;transition:.25s}
+.section{margin-top:20px}.head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:10px}.head h2,.card h2{font-size:16px;margin:0}.muted{color:var(--muted);font-size:11px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.month{background:var(--panel);border:1px solid var(--line);border-radius:11px;color:var(--txt);padding:10px;text-align:left}.month.active,.month:hover{border-color:var(--cyan);box-shadow:0 0 15px #38e8ff20}.month b{display:block;font-size:12px}.month small{font-size:10px;color:var(--muted)}.month .bar{margin-top:7px;height:4px}
+.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:13px;margin-top:14px}.card{background:linear-gradient(145deg,#0e1a2d,#0a1324);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 8px 24px #0002}.card h2{margin-bottom:3px}.tasklist{display:grid;gap:8px;margin-top:12px}.task{display:flex;gap:9px;align-items:flex-start;background:#081322;border:1px solid #1b344d;border-radius:11px;padding:11px}.task input,.check input{accent-color:var(--cyan);width:17px;height:17px;margin:3px 0 0}.task label{flex:1;cursor:pointer}.task strong{font-size:12px;display:block}.task small{font-size:10px;color:var(--muted)}.task.done{opacity:.55}.task.done strong{text-decoration:line-through}.xp{font-size:10px;color:var(--gold);white-space:nowrap}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.pill{font-size:10px;color:var(--cyan);border:1px solid #24556a;border-radius:20px;padding:4px 8px}.stack{display:grid;gap:12px}.metric{font-size:24px;color:var(--green);font-weight:800}.savegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.check{display:flex;align-items:center;gap:5px;background:#081322;border:1px solid #1b344d;border-radius:8px;padding:7px;font-size:10px;color:#bdd1df}.check input{width:14px;height:14px}.travels{display:grid;gap:7px;margin-top:10px}.track{border:1px solid #1b344d;background:#081322;border-radius:10px;padding:10px}.trackhead{display:flex;justify-content:space-between;gap:8px;align-items:center}.track input[type=text]{width:100%;margin-top:7px;background:#0c1b2d;border:1px solid #24435d;color:var(--txt);border-radius:7px;padding:7px;font-size:11px}.tracks{display:grid;gap:9px;margin-top:12px}.trackrow{background:#081322;border:1px solid #1b344d;border-radius:10px;padding:10px}.trackrow b{font-size:12px}.stages{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.stage{border:1px solid #28506a;background:#0d1d31;color:#a9c3d5;border-radius:7px;padding:5px 7px;font-size:10px}.stage.on{background:#123e4a;color:var(--cyan);border-color:var(--cyan);box-shadow:0 0 9px #38e8ff20}
+.habits{display:grid;gap:7px;margin-top:10px}.badgegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:10px}.badge{border:1px solid #25415a;background:#081322;border-radius:10px;padding:10px;display:flex;gap:8px;align-items:center}.badge.lock{opacity:.35;filter:grayscale(1)}.badge i{font-style:normal;font-size:20px}.badge b{font-size:11px;display:block}.badge small{font-size:9px;color:var(--muted)}
+.btn{border:1px solid #28617a;background:#10263b;color:var(--txt);border-radius:8px;padding:8px 11px;font-size:11px}.btn.primary{background:#07536a;border-color:var(--cyan);color:#e8fdff}.btn.pink{border-color:#8d367f;color:#ffb4ef}.btn.danger{border-color:#793a52;color:#ffb6c9}.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+input[type=email],input[type=password],input[type=url]{width:100%;background:#081322;border:1px solid #25415a;color:var(--txt);padding:9px;border-radius:8px;font-size:12px;margin-top:6px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hint{font-size:10px;color:var(--muted);line-height:1.5;margin-top:8px}.status{font-size:10px;color:var(--gold)}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#c5fbff;color:#04111a;border-radius:30px;padding:9px 15px;font-size:12px;font-weight:800;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1}.footer{text-align:center;color:#607d91;font-size:10px;margin-top:24px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.hero-grid{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(3,1fr)}.hero{padding:20px 16px}}
+@media(max-width:420px){.grid{grid-template-columns:repeat(3,1fr);gap:6px}.month{padding:8px}.badgegrid{grid-template-columns:1fr}.savegrid{grid-template-columns:repeat(2,1fr)}}
+
+.weekgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}.weekday{background:#081322;border:1px solid #1b344d;border-radius:11px;padding:11px}.weekday h3{font-size:12px;margin:0 0 4px;color:var(--cyan)}.weekday p{font-size:10px;color:var(--muted);margin:0 0 8px}.weekcheck{display:flex;align-items:flex-start;gap:7px;font-size:10px;color:#bdd1df;margin-top:7px}.weekcheck input{accent-color:var(--cyan);margin:2px 0 0}.weekcheck.done span{text-decoration:line-through;opacity:.55}.skillgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}.skillcard{background:#081322;border:1px solid #1b344d;border-radius:11px;padding:12px}.skillcard h3{font-size:13px;margin:0 0 4px}.skillcard p{font-size:10px;color:var(--muted);margin:0 0 9px}.skillstage{display:flex;align-items:flex-start;gap:7px;font-size:10px;margin:7px 0;color:#bdd1df}.skillstage input{accent-color:var(--pink);margin:2px 0 0}.timepill{display:inline-block;border:1px solid #28506a;border-radius:20px;padding:3px 7px;color:var(--cyan);font-size:9px;margin-bottom:8px}.weekbar{height:6px;background:#1a3044;border-radius:9px;overflow:hidden;margin-top:8px}.weekbar span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--pink))}
+@media(max-width:560px){.weekgrid,.skillgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main class="wrap">
+<div class="top"><div class="logo">◈ MY WORLD / PERSONAL RPG</div><div class="chip">CYBER EDITION · 2027</div></div>
+<header class="hero">
+<div class="kicker">PLAYER PROFILE · WORLD BUILDING IN PROGRESS</div><h1>MY WORLD</h1><p>你的 2027 年度冒险。完成真实生活里的任务，获得经验值、解锁成就，一步一步打造自己的世界。</p>
+<div class="hero-grid">
+<div class="stat"><small>PLAYER LEVEL</small><strong id="level">LV. 1</strong></div><div class="stat"><small>TOTAL XP</small><strong id="xp">0</strong></div><div class="stat"><small>QUEST CLEAR</small><strong id="questCount">0/36</strong></div><div class="stat"><small>STREAK</small><strong id="streak">0 DAYS</strong></div>
+</div><div class="bar" style="margin-top:13px"><span id="xpbar"></span></div><div class="muted" id="levelHint" style="margin-top:6px">500 XP 解锁下一级</div>
+</header>
+
+<section class="section"><div class="head"><div><h2>▣ MONTHLY QUEST MAP</h2><div class="muted">选择关卡，查看本月主线任务</div></div><span class="pill" id="yearPct">0% COMPLETE</span></div><div class="grid" id="months"></div></section>
+
+
+<section class="card section" id="weeklyQuestSection"><div class="head"><div><h2>▦ WEEKLY QUEST / 15–18 HRS</h2><div class="muted">混合模式：固定訓練時段＋彈性任務。可按自己的課表調整時間。</div></div><span class="pill" id="weekPct">0/12 CLEAR</span></div><div class="row"><div class="muted" id="weekLabel">本週任務</div><div class="muted" id="weekHours">目標約 15.5 小時</div></div><div class="weekbar"><span id="weekBar"></span></div><div class="weekgrid" id="weeklyTasks"></div><div class="hint">每項任務完成可獲得 15 XP。每週一會自動切換新一週，舊週紀錄會保留。忙碌時可使用彈性模式，不必補做所有任務。</div></section>
+
+<div class="layout">
+<section class="card"><div class="head"><div><div class="muted" id="chapter">CHAPTER 01</div><h2 id="monthTitle">一月 · 创建角色</h2></div><span class="pill" id="monthCount">0/3 CLEAR</span></div><div class="bar"><span id="monthBar"></span></div><div class="tasklist" id="tasks"></div></section>
+<aside class="stack">
+<section class="card"><h2>◈ FINANCE CORE</h2><div class="muted">年度储蓄目标 · MYR</div><div class="row" style="margin-top:12px"><div class="metric" id="savedTotal">RM0</div><span class="pill" id="savedPct">0%</span></div><div class="bar"><span id="saveBar"></span></div><div class="muted" style="margin-top:7px">每月实际存入 RM1,250 后打卡</div><div class="savegrid" id="savings"></div></section>
+<section class="card"><h2>⌁ WORLD EXPLORER</h2><div class="muted">完成四个目的地中的至少三个</div><div class="travels" id="travelList"></div><div class="hint" id="travelHint">已探索 0/3 个目标</div></section>
+</aside></div>
+
+<div class="layout">
+<section class="card"><div class="row"><div><h2>♫ MUSIC LAB</h2><div class="muted">六首原创歌曲 · 制作进度追踪</div></div><span class="pill" id="musicPct">0%</span></div><div class="tracks" id="musicTracks"></div><div class="hint">每首歌分别记录歌词、Demo、编曲、录音、混音与最终完成状态。</div></section>
+<section class="stack">
+<div class="card"><h2>⚡ DAILY LOGIN</h2><div class="muted">每日签到与成长 BUFF</div><div class="metric" id="todayXp" style="margin-top:10px">+0 XP</div><div class="habits" id="habits"></div><div class="actions"><button class="btn" id="newDay">刷新今日状态</button></div><div class="hint" id="habitDate"></div></div>
+<div class="card"><h2>🏅 ACHIEVEMENTS</h2><div class="badgegrid" id="badges"></div></div>
+</section></div>
+
+
+<section class="card section"><div class="head"><div><h2>🎸 INSTRUMENT SKILL TREE</h2><div class="muted">Bass ＆ Jazz Drums · 從零自學路線</div></div><span class="pill" id="skillPct">0/8 UNLOCKED</span></div><div class="skillgrid" id="skillTree"></div><div class="hint">目前沒有樂器，因此前期以免費的節拍、指板圖、桌面協調和教學影片練習為主。日後可先租借或到練習室體驗，再決定是否購買。</div></section>
+
+<section class="card section"><div class="head"><div><h2>☁ CLOUD SAVE / ACCOUNT</h2><div class="muted">跨设备同步需要连接你自己的 Supabase 项目</div></div><span class="status" id="cloudStatus">LOCAL MODE</span></div>
+<div class="formgrid"><div><label class="muted">Supabase Project URL<input id="sbUrl" type="url" placeholder="https://xxxx.supabase.co"></label></div><div><label class="muted">Supabase anon key<input id="sbKey" type="password" placeholder="公开 anon key"></label></div></div>
+<div class="formgrid" style="margin-top:8px"><div><label class="muted">Email<input id="email" type="email" placeholder="你的邮箱"></label></div><div><label class="muted">Password<input id="password" type="password" placeholder="至少 6 位"></label></div></div>
+<div class="actions"><button class="btn primary" id="connect">连接云端</button><button class="btn" id="signup">注册账号</button><button class="btn" id="signin">登录并同步</button><button class="btn pink" id="sync">立即同步</button><button class="btn" id="signout">退出登录</button></div>
+<div class="hint">云端设置步骤：① 建立免费的 Supabase 项目；② 在 SQL Editor 执行下方建表语句；③ 填入 Project URL 与 anon key；④ 注册／登录后即可同步。此网页不会替你创建云端账户或项目。</div>
+<details style="margin-top:10px"><summary class="muted" style="cursor:pointer">展开 Supabase 数据表设置 SQL</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#06101e;padding:12px;border-radius:9px;color:#b6d8e9;font-size:10px">create table if not exists public.life_quest_progress (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  progress jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+alter table public.life_quest_progress enable row level security;
+create policy "Users manage own progress"
+on public.life_quest_progress
+for all
+using (auth.uid() = user_id)
+with check (auth.uid() = user_id);</pre></details>
+<div class="actions"><button class="btn" id="export">导出本机备份 JSON</button><button class="btn" id="importBtn">导入备份 JSON</button><button class="btn danger" id="reset">重置所有进度</button><input type="file" id="file" accept="application/json" hidden></div>
+<div class="hint">尚未连接云端时，进度会保存在当前浏览器。请定期导出备份。清除浏览器资料、更换浏览器或设备前，请先备份。</div>
+</section>
+<div class="footer">MY WORLD · 2027 LIFE QUEST · CREATE / EXPLORE / GROW</div>
+</main><div class="toast" id="toast"></div>
+<script>
+const months=[
+["JAN","一月","创建角色",[["制定年度预算与储蓄计划","建立 RM15,000 储蓄系统",100],["确定专辑主题与音乐风格","建立音乐创作方向",100],["建立自媒体账号","确定个人内容定位",100]]],
+["FEB","二月","技能觉醒",[["熟悉 DAW 音乐制作软件","开始学习音乐制作",100],["完成第一批原创旋律与歌词","开启创作任务",100],["建立圣经阅读习惯","持续每日阅读",100]]],
+["MAR","三月","第一次创作",[["完成至少 2 首歌曲 Demo","音乐创作初步成果",150],["学习 EQ 与 Compression","解锁混音基础",100],["完成第一季度财务检视","检查储蓄进度",100]]],
+["APR","四月","编曲训练",[["完成 3–4 首歌曲 Demo","持续创作",150],["练习和弦、节奏与乐器编排","编曲技能升级",100],["发布稳定的自媒体内容","建立更新习惯",100]]],
+["MAY","五月","声音探索",[["练习人声录音与处理","提升录音能力",100],["学习 Reverb、Delay 与人声混音","音乐混音进阶",100],["确定 MV 视觉概念","开始影像企划",100]]],
+["JUN","六月","毕业转职",[["完成原定毕业阶段","学业重要里程碑",200],["确认延毕一年的课程安排","规划专辑制作时间",100],["完成上半年储蓄检视","财务阶段检查",100]]],
+["JUL","七月","正式制作",[["开始原创歌曲正式录音","专辑制作启动",150],["练习音乐混音流程","完成一首混音练习",150],["学习影片对白剪辑与降噪","影片声音后期入门",100]]],
+["AUG","八月","声音设计",[["推进 6 首歌曲的编曲与录音","专辑制作进度",150],["练习环境音与 Foley 拟音","声音设计训练",100],["尝试自媒体变现或接案","开启收入挑战",150]]],
+["SEP","九月","中期大考",[["完成至少一首完整歌曲混音","音乐制作里程碑",200],["完成一部短片声音后期练习","影视声音作品",200],["完成第三季度财务检视","检查储蓄进度",100]]],
+["OCT","十月","作品成形",[["推进 6 首歌曲后期制作","专辑进入收尾阶段",150],["开始 MV 拍摄或制作","视觉作品启动",200],["完成一部短片的声音后期","影视后期实战",200]]],
+["NOV","十一月","最终打磨",[["整理 6 首歌曲的混音成果","专辑制作冲刺",200],["完成 MV 剪辑与声音处理","MV 制作里程碑",200],["整理音乐与影视作品集","建立个人作品集",150]]],
+["DEC","十二月","年度最终关卡",[["存款达到 RM15,000","年度财务 Boss",500],["完成至少 3 个旅行目的地","世界探索成就",300],["完整阅读圣经至少一次","年度阅读成就",300],["整理年度音乐与影视成果","完成年度创作总结",300],["写下 2028 年的新冒险计划","开启下一章",100]]]
+];
+const destinations=["中国","泰国","日本","峇里岛"],saveMonths=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const habits=["阅读圣经 3–4 章","学习音乐或影片声音技能","运动或身体活动","记录今天的生活／灵感","留出休息与个人时间"];
+const stages=["歌词／概念","Demo","编曲","录音","混音","完成"];
+const weeklyPlan=[
+{day:"MON · MUSIC FOUNDATION",time:"1.5 小时",items:["音乐理论／和弦／节奏学习","编曲基础练习"]},
+{day:"TUE · BASS & BRAND",time:"1.75 小时",items:["贝斯基础训练 60 分钟","自媒体选题／脚本 45 分钟"]},
+{day:"WED · MIXING DAY",time:"2 小时",items:["音乐混音练习 90 分钟","专辑歌词／构思 30 分钟"]},
+{day:"THU · DRUMS & FILM SOUND",time:"2 小时",items:["爵士鼓基础训练 60 分钟","影片声音后期练习 60 分钟"]},
+{day:"FRI · ARRANGEMENT & ALBUM",time:"2.5 小时",items:["编曲实作 90 分钟","专辑创作／Demo 60 分钟"]},
+{day:"SAT · CREATIVE DAY",time:"4 小时",items:["自媒体拍摄与剪辑 90 分钟","专辑制作 60 分钟","贝斯／爵士鼓轮替练习 30 分钟","作品集／旅行规划／弹性创作 60 分钟"]},
+{day:"SUN · RESET DAY",time:"1.75 小时",items:["每周回顾与下周规划 45 分钟","弹性补进度 60 分钟"]}
+];
+const skillTrees=[
+{title:"🎸 BASS PLAYER",sub:"目标：能演奏 3 首完整歌曲",steps:["认识四条弦、音名与调音概念","熟悉节拍、四分／八分音符","认识指板、根音与基础音阶","跟着歌曲练习常见 Bass Line"]},
+{title:"🥁 JAZZ DRUMMER",sub:"目标：掌握基础 Swing 并练习 2–3 首歌",steps:["认识鼓组：Ride、Snare、Hi-hat、Bass Drum","桌面／练习垫打点与左右手交替","练习四肢协调与基本 Swing","跟着简单爵士曲练习完整 Groove"]}
+];
+const KEY="myWorldLifeQuest2027_v2";
+let state={done:[],saved:[],travel:{},music:Array.from({length:6},()=>[]),habitLog:{},weeklyLog:{},skillTree:[[],[]],lastLogin:"",month:"JAN"};
+let cloud=null,user=null,cloudConfig={url:"",key:""};
+const $=id=>document.getElementById(id);
+function today(){return new Date().toLocaleDateString("en-CA")}
+function load(){try{let s=JSON.parse(localStorage.getItem(KEY));if(s)state={...state,...s}}catch(e){}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render();if(user)debouncedSync()}
+function toast(s){$("toast").textContent=s;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1800)}
+function taskList(){return months.flatMap((m,mi)=>m[3].map((t,ti)=>({id:`${mi}-${ti}`,xp:t[2]})))}
+function totalXP(){let main=taskList().filter(t=>state.done.includes(t.id)).reduce((a,t)=>a+t.xp,0);let weekly=Object.values(state.weeklyLog||{}).reduce((n,a)=>n+(Array.isArray(a)?a.length:0),0)*15;return main+weekly}
+function habitsToday(){return state.habitLog[today()]||[]}
+function streak(){let n=0,d=new Date();while(true){let k=d.toLocaleDateString("en-CA");if((state.habitLog[k]||[]).length===0)break;n++;d.setDate(d.getDate()-1)}return n}
+function weekKey(date=new Date()){let d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));let day=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-day);let y=d.getUTCFullYear();let start=new Date(Date.UTC(y,0,1));let w=Math.ceil((((d-start)/86400000)+1)/7);return `${y}-W${String(w).padStart(2,"0")}`}
+function renderWeekly(){let key=weekKey(),done=state.weeklyLog[key]||[],flat=weeklyPlan.flatMap((d,di)=>d.items.map((t,ti)=>({id:`${di}-${ti}`,text:t}))),n=done.length;$('weekLabel').textContent=`本週 ${key} · 混合模式`; $('weekPct').textContent=`${n}/${flat.length} CLEAR`; $('weekBar').style.width=(n/flat.length*100)+"%"; $('weeklyTasks').innerHTML=weeklyPlan.map((d,di)=>`<div class="weekday"><h3>${d.day}</h3><span class="timepill">${d.time}</span>${d.items.map((t,ti)=>{let id=`${di}-${ti}`,on=done.includes(id);return `<label class="weekcheck ${on?"done":""}"><input type="checkbox" data-week="${id}" ${on?"checked":""}><span>${t}</span></label>`}).join("")}</div>`).join("");document.querySelectorAll('[data-week]').forEach(x=>x.onchange=()=>{let a=state.weeklyLog[key]||[],id=x.dataset.week;state.weeklyLog[key]=x.checked?[...a,id]:a.filter(v=>v!==id);save();toast(x.checked?"WEEKLY QUEST CLEAR · +15 XP":"QUEST UPDATED")});}
+function renderSkills(){let done=(state.skillTree||[[],[]]).reduce((n,a)=>n+a.length,0);$('skillPct').textContent=`${done}/8 UNLOCKED`;$('skillTree').innerHTML=skillTrees.map((s,i)=>`<div class="skillcard"><h3>${s.title}</h3><p>${s.sub}</p>${s.steps.map((t,j)=>`<label class="skillstage"><input type="checkbox" data-skill="${i}" data-step="${j}" ${(state.skillTree[i]||[]).includes(j)?"checked":""}><span>${t}</span></label>`).join("")}</div>`).join("");document.querySelectorAll('[data-skill]').forEach(x=>x.onchange=()=>{let i=+x.dataset.skill,j=+x.dataset.step,a=state.skillTree[i]||[];state.skillTree[i]=x.checked?[...a,j]:a.filter(v=>v!==j);save();toast(x.checked?"SKILL NODE UNLOCKED":"SKILL NODE UPDATED")});}
+function render(){
+ let xp=totalXP(),lv=Math.floor(xp/500)+1,all=taskList(),clear=state.done.length;
+ $("level").textContent="LV. "+lv;$("xp").textContent=xp;$("questCount").textContent=clear+"/"+all.length;$("streak").textContent=streak()+" DAYS";
+ $("xpbar").style.width=(xp%500)/500*100+"%";$("levelHint").textContent=(500-xp%500)+" XP TO NEXT LEVEL";
+ $("yearPct").textContent=Math.round(clear/all.length*100)+"% COMPLETE";renderWeekly();renderSkills();
+ $("months").innerHTML=months.map((m,i)=>{let c=m[3].filter((t,j)=>state.done.includes(`${i}-${j}`)).length;return `<button class="month ${state.month===m[0]?"active":""}" data-month="${m[0]}"><b>${m[1]} / ${m[0]}</b><small>${m[2]} · ${c}/${m[3].length}</small><div class="bar"><span style="width:${c/m[3].length*100}%"></span></div></button>`}).join("");
+ document.querySelectorAll("[data-month]").forEach(b=>b.onclick=()=>{state.month=b.dataset.month;save()});
+ let mi=months.findIndex(m=>m[0]===state.month),m=months[mi],c=m[3].filter((t,j)=>state.done.includes(`${mi}-${j}`)).length;
+ $("chapter").textContent="CHAPTER "+String(mi+1).padStart(2,"0")+" / "+m[0];$("monthTitle").textContent=m[1]+" · "+m[2];$("monthCount").textContent=c+"/"+m[3].length+" CLEAR";
+ $("monthBar").style.width=c/m[3].length*100+"%";
+ $("tasks").innerHTML=m[3].map((t,j)=>{let id=`${mi}-${j}`,on=state.done.includes(id);return `<div class="task ${on?"done":""}"><input type="checkbox" data-task="${id}" ${on?"checked":""}><label><strong>${t[0]}</strong><small>${t[1]}</small></label><span class="xp">+${t[2]} XP</span></div>`}).join("");
+ document.querySelectorAll("[data-task]").forEach(x=>x.onchange=()=>{let id=x.dataset.task;if(x.checked){state.done.push(id);toast("QUEST CLEAR · XP GAINED")}else state.done=state.done.filter(v=>v!==id);save()});
+ let saved=state.saved.length*1250;$("savedTotal").textContent="RM"+saved.toLocaleString();$("savedPct").textContent=Math.round(saved/15000*100)+"%";$("saveBar").style.width=Math.min(100,saved/15000*100)+"%";
+ $("savings").innerHTML=saveMonths.map(m=>`<label class="check"><input type="checkbox" data-save="${m}" ${state.saved.includes(m)?"checked":""}>${m} RM1,250</label>`).join("");
+ document.querySelectorAll("[data-save]").forEach(x=>x.onchange=()=>{state.saved=x.checked?[...state.saved,x.dataset.save]:state.saved.filter(v=>v!==x.dataset.save);save()});
+ $("travelList").innerHTML=destinations.map(d=>{let v=state.travel[d]||{};return `<div class="track"><div class="trackhead"><label class="check" style="flex:1"><input type="checkbox" data-trip="${d}" ${v.done?"checked":""}>${d}</label><span class="muted">${v.done?"UNLOCKED":"LOCKED"}</span></div><input type="text" data-tripnote="${d}" placeholder="旅行日期／预算／回忆..." value="${escapeHtml(v.note||"")}"></div>`}).join("");
+ document.querySelectorAll("[data-trip]").forEach(x=>x.onchange=()=>{state.travel[x.dataset.trip]={...(state.travel[x.dataset.trip]||{}),done:x.checked};save()});
+ document.querySelectorAll("[data-tripnote]").forEach(x=>x.onchange=()=>{state.travel[x.dataset.tripnote]={...(state.travel[x.dataset.tripnote]||{}),note:x.value};save()});
+ let tc=destinations.filter(d=>state.travel[d]?.done).length;$("travelHint").textContent=`已完成 ${tc}/3 个目的地${tc>=3?" · WORLD EXPLORER 解锁！":""}`;
+ let musicCount=state.music.flat().length;$("musicPct").textContent=Math.round(musicCount/36*100)+"%";
+ $("musicTracks").innerHTML=state.music.map((arr,i)=>`<div class="trackrow"><div class="row"><b>TRACK 0${i+1} · ${["Untitled 01","Untitled 02","Untitled 03","Untitled 04","Untitled 05","Untitled 06"][i]}</b><span class="muted">${arr.length}/6</span></div><div class="stages">${stages.map((s,j)=>`<button class="stage ${arr.includes(j)?"on":""}" data-song="${i}" data-stage="${j}">${s}</button>`).join("")}</div></div>`).join("");
+ document.querySelectorAll("[data-song]").forEach(b=>b.onclick=()=>{let i=+b.dataset.song,j=+b.dataset.stage;state.music[i]=state.music[i].includes(j)?state.music[i].filter(v=>v!==j):[...state.music[i],j];save()});
+ let h=habitsToday();$("habits").innerHTML=habits.map((v,i)=>`<label class="check"><input type="checkbox" data-habit="${i}" ${h.includes(i)?"checked":""}>${v}</label>`).join("");
+ document.querySelectorAll("[data-habit]").forEach(x=>x.onchange=()=>{let a=habitsToday(),i=+x.dataset.habit;state.habitLog[today()]=x.checked?[...a,i]:a.filter(v=>v!==i);if(x.checked&&state.lastLogin!==today()){state.lastLogin=today();toast("DAILY LOGIN · +20 XP")}save()});
+ $("todayXp").textContent="+"+(h.length*20)+" XP";$("habitDate").textContent="TODAY · "+today()+" · 每项习惯完成后记入当日记录。";
+ let badges=[["🎛️","音乐制作人","六首歌制作流程全部完成",state.music.every(a=>a.length===6)],["🎬","声音设计师","完成影片声音后期任务",state.done.includes("9-2")],["✈️","世界探索者","完成至少三个目的地",tc>=3],["💎","财富大师","储蓄打卡满十二个月",state.saved.length===12],["📖","阅读旅人","完成圣经年度阅读任务",state.done.includes("11-2")],["⚡","QUEST MASTER","完成所有主线任务",clear===all.length]];
+ $("badges").innerHTML=badges.map(b=>`<div class="badge ${b[3]?"":"lock"}"><i>${b[0]}</i><div><b>${b[1]}</b><small>${b[3]?"ACHIEVEMENT UNLOCKED":b[2]}</small></div></div>`).join("");
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("newDay").onclick=()=>{toast("DAILY QUEST READY");render()};
+let syncTimer;function debouncedSync(){clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncCloud(false),1200)}
+async function loadSupabase(){if(window.supabase)return window.supabase;await new Promise((res,rej)=>{let s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";s.onload=res;s.onerror=rej;document.head.appendChild(s)});return window.supabase}
+async function connect(){try{cloudConfig={url:$("sbUrl").value.trim(),key:$("sbKey").value.trim()};if(!cloudConfig.url||!cloudConfig.key)throw Error("请先填写 Supabase URL 与 anon key");localStorage.setItem("myWorldCloudConfig",JSON.stringify(cloudConfig));let lib=await loadSupabase();cloud=lib.createClient(cloudConfig.url,cloudConfig.key);$("cloudStatus").textContent="CONNECTED · SIGN IN";toast("云端服务已连接")}catch(e){alert(e.message||"连接失败")}}
+async function auth(mode){try{if(!cloud)await connect();if(!cloud)return;let email=$("email").value.trim(),password=$("password").value;if(!email||!password)throw Error("请输入邮箱和密码");let r=mode==="signup"?await cloud.auth.signUp({email,password}):await cloud.auth.signInWithPassword({email,password});if(r.error)throw r.error;user=r.data.user;if(!user){$("cloudStatus").textContent="CHECK EMAIL";toast("请检查邮箱确认信");return}$("cloudStatus").textContent="SIGNED IN";await syncCloud(true);toast(mode==="signup"?"账号已注册":"已登录并同步")}catch(e){alert(e.message)}}
+async function syncCloud(pull){try{if(!cloud||!user){if(pull)toast("请先连接并登录云端");return}if(pull){let r=await cloud.from("life_quest_progress").select("progress").eq("user_id",user.id).maybeSingle();if(r.error)throw r.error;if(r.data?.progress){state={...state,...r.data.progress};localStorage.setItem(KEY,JSON.stringify(state));render()}else await syncCloud(false)}else{let r=await cloud.from("life_quest_progress").upsert({user_id:user.id,progress:state,updated_at:new Date().toISOString()},{onConflict:"user_id"});if(r.error)throw r.error}$("cloudStatus").textContent="☁ SYNCED";if(pull)toast("云端进度已载入")}catch(e){$("cloudStatus").textContent="SYNC ERROR";console.error(e);if(pull)alert("同步失败："+e.message)}}
+$("connect").onclick=connect;$("signup").onclick=()=>auth("signup");$("signin").onclick=()=>auth("signin");$("sync").onclick=()=>syncCloud(false);
+$("signout").onclick=async()=>{if(cloud)await cloud.auth.signOut();user=null;$("cloudStatus").textContent="LOCAL MODE";toast("已退出云端账号")};
+$("export").onclick=()=>{let a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.href=url;a.download="my-world-2027-backup.json";a.click();URL.revokeObjectURL(url)};
+$("importBtn").onclick=()=>$("file").click();$("file").onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!x||!Array.isArray(x.done))throw Error();state={...state,...x};save();toast("备份已导入")}catch(err){alert("备份文件格式不正确")}e.target.value=""};
+$("reset").onclick=()=>{if(confirm("确定清除本机所有 LIFE QUEST 进度吗？云端资料不会自动删除。")){state={done:[],saved:[],travel:{},music:Array.from({length:6},()=>[]),habitLog:{},weeklyLog:{},skillTree:[[],[]],lastLogin:"",month:"JAN"};save();toast("本机进度已重置")}};
+load();state.weeklyLog=state.weeklyLog||{};state.skillTree=state.skillTree||[[],[]];try{let c=JSON.parse(localStorage.getItem("myWorldCloudConfig")||"{}");$("sbUrl").value=c.url||"";$("sbKey").value=c.key||""}catch(e){}render();
+</script></body></html>
